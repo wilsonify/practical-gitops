@@ -155,6 +155,14 @@ spec:
       - name: fluent-bit
         image: amazon/aws-for-fluent-bit:${fb_version}
         imagePullPolicy: Always
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+            ephemeral-storage: 100Mi
+          limits:
+            memory: 256Mi
+            ephemeral-storage: 1Gi
         ports:
           - containerPort: 2020
         volumeMounts:

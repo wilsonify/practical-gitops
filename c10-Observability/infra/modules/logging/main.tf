@@ -132,6 +132,10 @@ POLICY
       master_user_password = local.es_password
     }
   }
+  log_publishing_options {
+    log_type                 = "AUDIT_LOGS"
+    cloudwatch_log_group_arn = aws_cloudwatch_log_group.central_logging.arn
+  }
   tags = {
     "Environment"     = var.environment
     terraform-managed = "true"

@@ -30,7 +30,7 @@ jobs:
         run: sed -i 's/^#*//' backend.tf
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v1
+        uses: hashicorp/setup-terraform@ed3a0531877aca392eb870f440d9ae7aba83a6bd
         with:
           terraform_version: 1.1.0
           cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
@@ -45,7 +45,7 @@ jobs:
 
       - name: Run Checkov action
         id: checkov
-        uses: bridgecrewio/checkov-action@master
+        uses: bridgecrewio/checkov-action@fdf85bc60e61da6ec67adebb33609976e3ad7c31
         if: github.event_name == 'pull_request'
         with:
           directory: infra/

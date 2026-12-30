@@ -31,7 +31,6 @@ resource "aws_iam_policy" "karpenter_policy" {
                 "ec2:CreateFleet",
                 "ec2:RunInstances",
                 "ec2:CreateTags",
-                "iam:PassRole",
                 "ec2:TerminateInstances",
                 "ec2:DescribeLaunchTemplates",
                 "ec2:DescribeInstances",
@@ -43,6 +42,17 @@ resource "aws_iam_policy" "karpenter_policy" {
                 "ssm:GetParameter"
             ],
             "Resource": "*"
+        },
+        {
+            "Sid": "KarpenterPassRole",
+            "Effect": "Allow",
+            "Action": "iam:PassRole",
+            "Resource": "${var.node_group_role_arn}",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": "ec2.amazonaws.com"
+                }
+            }
         }
     ]
 }

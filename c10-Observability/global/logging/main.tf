@@ -15,8 +15,32 @@ resource "aws_s3_bucket_acl" "central_logging" {
   acl    = "private"
 }
 
+resource "aws_s3_bucket_policy" "central_logging_https" {
+  bucket = aws_s3_bucket.central_logging.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid       = "DenyInsecureTransport"
+      Effect    = "Deny"
+      Principal = "*"
+      Action    = "s3:*"
+      Resource = [
+        aws_s3_bucket.central_logging.arn,
+        "${aws_s3_bucket.central_logging.arn}/*"
+      ]
+      Condition = {
+        Bool = {
+          "aws:SecureTransport" = "false"
+        }
+      }
+    }]
+  })
+  depends_on = [aws_s3_bucket.central_logging]
+}
+
 resource "aws_cloudwatch_log_group" "central_logging" {
-  name = "CentralLoggingCWGroup"
+  name              = "CentralLoggingCWGroup"
+  retention_in_days = 90
   tags = {
     Account           = var.account
     terraform-managed = "true"
